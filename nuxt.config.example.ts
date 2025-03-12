@@ -11,7 +11,7 @@ const MyPreset = definePreset(Aura, {
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
-
+  ssr: false,
   postcss: {
     plugins: {
       tailwindcss: {},
@@ -24,7 +24,6 @@ export default defineNuxtConfig({
 ],
   modules: [
     '@primevue/nuxt-module',
-    '@pinia/nuxt',
     '@pinia/nuxt',
     'pinia-plugin-persistedstate/nuxt',
     '@nuxt/eslint',

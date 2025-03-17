@@ -1,6 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import {definePreset} from '@primevue/themes';
 import Aura from '@primevue/themes/aura';
+import svgLoader from 'vite-svg-loader'
 
 const MyPreset = definePreset(Aura, {
     semantic: {
@@ -28,6 +29,9 @@ export default defineNuxtConfig({
     'pinia-plugin-persistedstate/nuxt',
     '@nuxt/eslint',
   ],
+  vite: {
+    plugins: [svgLoader()],
+  },
   primevue: {
       options: {
     theme: {

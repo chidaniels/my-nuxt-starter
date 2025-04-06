@@ -1,33 +1,37 @@
-// components/partials/TheHeader.vue
 <template>
-  <div class="fixed w-full z-40">
+  <div class="">
     <!-- Header -->
     <div
-      class="h-[70px] flex justify-between items-center px-8 bg-neutral-10 border-b border-neutral-100 dark:bg-neutral-10 relative lg:static"
+      class="h-[70px] flex justify-between items-center sm:px-8 px-4 bg-neutral-10 border-b border-neutral-100 dark:bg-neutral-10 relative lg:static"
     >
       <!-- Sidebar Toggle Button (Mobile) -->
-      <a
-        class="cursor-pointer block lg:hidden text-surface-700 dark:text-surface-100 mr-4 mt-1"
-        @click="toggleSidebar"
-      >
-        <i class="pi pi-bars text-2xl" />
-      </a>
+      <div class="flex items-center lg:hidden">
+        <a
+          class="cursor-pointer text-surface-700 dark:text-surface-100 mr-4 mt-1"
+          @click="toggleSidebar"
+        >
+          <i class="pi pi-bars text-2xl" />
+        </a>
+        <div class="">
+          <BaseCustomIcon name="logo-mobile" class="" />
+        </div>
+      </div>
 
       <!-- Notification and User Greeting (Mobile) -->
-      <a class="cursor-pointer block lg:hidden text-surface-700 dark:text-surface-100">
-        <ul class="flex">
-          <div class="flex items-center ml-auto">
-            <i
-              class="pi pi-bell text-base lg:!text-xl leading-none mr-2 cursor-pointer"
-              @click="viewNotification = true"
-            />
-            <p class="mr-1">
-              <span class="font-bold text-base">Hello</span> Amaka,
-            </p>
-            <div>👋</div>
-          </div>
-        </ul>
-      </a>
+      <button
+        class="flex items-center lg:border-t-0 ml-auto mr-2 lg:hidden"
+        @click="toggle"
+        aria-haspopup="true"
+        aria-controls="overlay_menu"
+      >
+        <p class="mr-2 text-base font-normal text-neutral-200">
+          <span class="text-neutral-500">Mayokun</span>
+        </p>
+        <i
+          class="pi pi-chevron-down text-sm leading-none"
+          :class="onBtnDirection ? 'rotate-[180deg]' : ''"
+        />
+      </button>
 
       <!-- Navigation Breadcrumbs and User Menu (Desktop) -->
       <ul
@@ -64,32 +68,21 @@
         <!-- Dropdown Menu -->
         <Menu ref="op" id="overlay_menu" :popup="true" :model="items">
           <template #item="{ item, props }">
-            <router-link
-              v-if="item.route"
-              v-slot="{ href, navigate }"
-              :to="item.route"
-              custom
-            >
+            <router-link v-if="item.route" v-slot="{ href, navigate }" :to="item.route" custom>
               <a
                 v-ripple
                 :href="href"
                 v-bind="props.action"
                 @click="
-                  navigate;
-                  onBtnDirection = false;
+                  navigate
+                  onBtnDirection = false
                 "
               >
                 <CustomIcon :name="item.icon" />
                 <span class="ml-2">{{ item.label }}</span>
               </a>
             </router-link>
-            <a
-              v-else
-              v-ripple
-              :href="item.url"
-              :target="item.target"
-              v-bind="props.action"
-            >
+            <a v-else v-ripple :href="item.url" :target="item.target" v-bind="props.action">
               <CustomIcon :name="item.icon" />
               <span class="ml-2">{{ item.label }}</span>
             </a>
@@ -114,60 +107,60 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue'
 
 // Props
 const props = defineProps({
   customProp: {
     type: String,
-    required: true,
+    required: true
   },
   prevNavProp: {
-    type: String,
+    type: String
   },
   prevNavLink: {
-    type: String,
-  },
-});
+    type: String
+  }
+})
 
 // Dropdown Menu Items
 const items = ref([
   {
-    label: "Profile",
-    icon: "",
-    route: "/profile",
+    label: 'Profile',
+    icon: '',
+    route: '/profile'
   },
   {
-    label: "Sign Out",
-    icon: "",
+    label: 'Sign Out',
+    icon: '',
     command: () => {
-      logoutModal.value = true;
-    },
-  },
-]);
+      logoutModal.value = true
+    }
+  }
+])
 
 // Refs
-const op = ref();
-const logoutModal = ref(false);
-const onBtnDirection = ref(false);
-const viewNotification = ref(false);
+const op = ref()
+const logoutModal = ref(false)
+const onBtnDirection = ref(false)
+const viewNotification = ref(false)
 
 // Emit event to toggle sidebar
-const emit = defineEmits(["toggle-sidebar"]);
+const emit = defineEmits(['toggle-sidebar'])
 
 // Toggle Dropdown Menu
 const toggle = (event) => {
-  onBtnDirection.value = !onBtnDirection.value;
-  op.value.toggle(event);
-};
+  onBtnDirection.value = !onBtnDirection.value
+  op.value.toggle(event)
+}
 
 // Toggle Sidebar
 const toggleSidebar = () => {
-  emit("toggle-sidebar");
-};
+  emit('toggle-sidebar')
+}
 
 // Handle Logout Action
 const handlePrimaryAction = () => {
-  navigateTo("/login");
-};
+  navigateTo('/login')
+}
 </script>

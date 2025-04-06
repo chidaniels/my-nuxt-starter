@@ -1,19 +1,25 @@
-// layout/default.vue
-
 <template>
-  <div class="min-h-screen flex bg-neutral-20 text-neutral-500">
+  <div class="min-h-screen flex bg-neutral-20 text-neutral-500 overflow-hidden">
     <!-- Sidebar -->
     <div
       id="app-sidebar"
-      class="w-[18rem] bg-neutral-10 dark:bg-neutral-10 h-screen overflow-y-auto fixed lg:fixed top-0 left-0 z-50 lg:z-auto transition-transform duration-300 ease-in-out"
-      :class="
-        isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-      "
+      class="w-[18rem] bg-neutral-10 dark:bg-neutral-10 fixed lg:fixed top-0 left-0 z-50 lg:z-auto transition-transform duration-300 ease-in-out"
+      :class="{
+        'translate-x-0 overflow-y-auto': isSidebarOpen,
+        '-translate-x-full lg:translate-x-0 overflow-y-auto': !isSidebarOpen
+      }"
     >
-      <div class="h-full">
+      <div class="">
         <PartialsTheSidebar @close-sidebar="isSidebarOpen = false" />
       </div>
     </div>
+
+        <!-- Mobile Overlay -->
+        <div 
+      v-if="isSidebarOpen" 
+      class="fixed inset-0 bg-neutral-500 bg-opacity-50 z-40 lg:hidden transition-opacity duration-300"
+      @click="isSidebarOpen = false"
+    ></div>
 
     <!-- Main Content Area -->
     <div class="min-h-screen flex flex-col flex-auto relative lg:ml-[18rem]">
@@ -26,7 +32,17 @@
       />
 
       <!-- Page Content -->
-      <div class="py-4 sm:px-4 flex flex-col flex-auto text-neutral-500 mt-[70px]">
+      <div class="py-4 sm:px-4 flex flex-col flex-auto text-neutral-500">
+        <h4 class="font-semibold text-base ml-6 capitalize mb-2 lg:hidden">
+          <NuxtLink
+            :to="prevNavLink ? `/${prevNavLink}` : `/${prevNavProp}`"
+            v-if="prevNavProp"
+            class="text-neutral-200"
+          >
+            {{ prevNavProp }} /
+          </NuxtLink>
+          {{ customProp }}
+        </h4>
         <slot />
       </div>
     </div>
@@ -69,5 +85,11 @@ watch(
 const toggleSidebar = () => {
   isSidebarOpen.value = !isSidebarOpen.value;
 };
-</script>
 
+// Add/remove overflow class on body based on sidebar state
+watch(isSidebarOpen, (newVal) => {
+  if (process.client) {
+    document.body.style.overflow = newVal ? "hidden" : "auto";
+  }
+});
+</script>

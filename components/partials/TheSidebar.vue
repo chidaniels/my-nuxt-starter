@@ -1,16 +1,11 @@
-// components/partials/TheSidebar.vue
-
 <template>
-  <div class="flex h-screen bg-primary-50">
+  <div class="flex min-h-screen bg-primary-50">
     <!-- Sidebar -->
     <div
       class="w-[18rem] border-r border-neutral-100 fixed h-full flex flex-col text-neutral-500 bg-primary-50 overflow-y-scroll lg:overflow-y-auto no-scrollbar transition-all duration-300 ease-in-out overflow-x-hidden"
     >
       <!-- Cancel Icon (Only for Mobile) -->
-      <button
-        class="absolute top-7 right-4 lg:hidden"
-        @click="emit('close-sidebar')"
-      >
+      <button class="absolute top-7 right-4 lg:hidden" @click="emit('close-sidebar')">
         <i
           class="pi pi-times text-neutral-500 text-base border border-neutral-500 p-1 rounded-full"
         ></i>
@@ -19,9 +14,7 @@
       <a class="inline-flex items-center gap-3 px-7 py-4 cursor-pointer">
         <BaseCustomIcon name="logo" />
       </a>
-      <div
-        class="w-[calc(100%-3rem)] mx-auto h-[1px] bg-surface-200 dark:bg-surface-700 px-6"
-      />
+      <div class="w-[calc(100%-3rem)] mx-auto h-[1px] bg-surface-200 dark:bg-surface-700 px-6" />
       <div class="px-6 pt-6 flex-1">
         <ul ref="outerDiv" class="flex flex-col gap-2 overflow-hidden">
           <template v-for="(item, index) of navs" :key="index">
@@ -34,23 +27,19 @@
                     : 'border-transparent hover:border-surface-200 hover:bg-primary-75 text-surface-600'
                 "
                 class="z-30 relative flex items-center gap-2 px-3 py-3 rounded-lg cursor-pointer transition-all"
-                @click="selectedNav = item.label"
+                @click="
+                  selectedNav = item.label
+                  item?.subMenu ? '' : emit('close-sidebar')
+                "
               >
                 <BaseCustomIcon :name="item.icon" />
                 <span class="flex-1 font-medium text-sm">{{ item.label }}</span>
-                <i
-                  v-if="item?.subMenu"
-                  class="pi pi-chevron-down text-sm leading-none"
-                />
+                <i v-if="item?.subMenu" class="pi pi-chevron-down text-sm leading-none" />
               </NuxtLink>
               <div
                 v-if="selectedNav === item.label && item?.subMenu"
                 class="relative pl-1.5 flex flex-col transition-all duration-500 mt-2"
-                :class="
-                  selectedNav === item.label && item?.subMenu
-                    ? 'opacity-100'
-                    : 'opacity-0'
-                "
+                :class="selectedNav === item.label && item?.subMenu ? 'opacity-100' : 'opacity-0'"
               >
                 <template v-for="(subItem, index) of item.subMenu" :key="index">
                   <div
@@ -101,11 +90,11 @@
                       :to="subItem.path"
                       class="leading-relaxed font-medium text-xs transition-all ml-8"
                       :class="
-                        selectedSubNav === subItem.label ||
-                        route.path === subItem.path
+                        selectedSubNav === subItem.label || route.path === subItem.path
                           ? 'text-neutral-500 dark:text-neutral-500'
                           : 'text-neutral-200 dark:text-neutral-200 hover:text-primary-200 dark:hover:text-primary-200'
                       "
+                      @click="emit('close-sidebar')"
                     >
                       {{ subItem.label }}
                     </NuxtLink>
@@ -129,10 +118,7 @@
           >
             <BaseCustomIcon :name="item.icon" />
             <span class="flex-1 font-medium">{{ item.label }}</span>
-            <i
-              v-if="item?.subMenu"
-              class="pi pi-chevron-down text-sm leading-none"
-            />
+            <i v-if="item?.subMenu" class="pi pi-chevron-down text-sm leading-none" />
           </li>
         </template>
       </ul>
@@ -144,10 +130,7 @@
         <div
           class="w-[calc(100%-3rem)] mx-auto h-[1px] bg-surface-200 dark:bg-surface-700 px-6 border-t border-neutral-50"
         />
-        <div
-          class="px-6 py-4 cursor-pointer bg-primary-50"
-          @click="showModal = true"
-        >
+        <div class="px-6 py-4 cursor-pointer bg-primary-50" @click="showModal = true">
           <li
             class="flex items-center gap-2 px-3 py-3 rounded-lg cursor-pointer transition-all border-transparent hover:bg-primary-75 text-surface-600"
           >
@@ -175,133 +158,130 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
-import { useRoute } from "#vue-router";
+import { ref, onMounted, onUnmounted } from 'vue'
+import { useRoute } from '#vue-router'
 
-const route = useRoute();
-const selectedNav = ref("");
-const selectedSubNav = ref(null);
-const bottomNavs = ref([]);
+const route = useRoute()
+const selectedNav = ref('')
+const selectedSubNav = ref(null)
+const bottomNavs = ref([])
 const navs = ref([
   {
-    icon: "home",
-    label: "Dashboard",
-    path: "/",
+    icon: 'home',
+    label: 'Dashboard',
+    path: '/'
   },
   {
-    icon: "globe",
-    label: "Services",
-    path: "/services",
+    icon: 'globe',
+    label: 'Services',
+    path: '/services'
   },
   {
-    icon: "person",
-    label: "Users",
-    path: "/users",
+    icon: 'person',
+    label: 'Users',
+    path: '/users'
   },
   {
-    icon: "speaker",
-    label: "Referrals",
-    path: "/referrals",
+    icon: 'speaker',
+    label: 'Referrals',
+    path: '/referrals'
   },
   {
-    icon: "gifts",
-    label: "Points",
-    path: "/points",
+    icon: 'gifts',
+    label: 'Points',
+    path: '/points'
   },
   {
-    icon: "transaction",
-    label: "Transactions",
-    path: "/transactions",
+    icon: 'transaction',
+    label: 'Transactions',
+    path: '/transactions'
   },
   {
-    icon: "wallet",
-    label: "Wallets",
-    path: "/wallets",
+    icon: 'wallet',
+    label: 'Wallets',
+    path: '/wallets'
   },
   {
-    icon: "transition_slide",
-    label: "Banner",
-    path: "/banner",
+    icon: 'transition_slide',
+    label: 'Banner',
+    path: '/banner'
   },
   {
-    icon: "teams",
-    label: "Teams",
+    icon: 'teams',
+    label: 'Teams',
     subMenu: [
       {
-        label: "Team Members",
-        path: "/teams",
+        label: 'Team Members',
+        path: '/teams'
       },
       {
-        label: "Audit",
-        path: "/teams/audit",
-      },
-    ],
+        label: 'Audit',
+        path: '/teams/audit'
+      }
+    ]
   },
   {
-    icon: "settings",
-    label: "Settings",
-    path: "/settings",
-  },
-]);
+    icon: 'settings',
+    label: 'Settings',
+    path: '/settings'
+  }
+])
 
-const emit = defineEmits(["close-sidebar"]);
+const emit = defineEmits(['close-sidebar'])
 
 const getLinePath = (index, totalItems) => {
   if (index === 0) {
-    return `M1 0 V40`;
+    return `M1 0 V40`
   } else if (index === totalItems - 1) {
-    return `M1 -4 V14`;
+    return `M1 -4 V14`
   } else {
-    return `M1 -4 V40`;
+    return `M1 -4 V40`
   }
-};
+}
 
 const getActiveLinePath = (index, selectedIndex) => {
   if (index === 0) {
-    return `M1 0 V${index === selectedIndex ? "14" : "40"}`;
+    return `M1 0 V${index === selectedIndex ? '14' : '40'}`
   } else if (index === selectedIndex) {
-    return `M1 -4 V14`;
+    return `M1 -4 V14`
   } else {
-    return `M1 -4 V40`;
+    return `M1 -4 V40`
   }
-};
+}
 
 const getSelectedIndex = () => {
-  return navs.value[8].subMenu.findIndex(
-    (subItem) => subItem.label === selectedSubNav.value
-  );
-};
+  return navs.value[8].subMenu.findIndex((subItem) => subItem.label === selectedSubNav.value)
+}
 
-const showModal = ref(false);
+const showModal = ref(false)
 
 const handlePrimaryAction = () => {
-  navigateTo("/login");
-};
+  navigateTo('/login')
+}
 
 const handleBack = () => {
-  console.log("Back button clicked");
-};
+  console.log('Back button clicked')
+}
 
-const checked = ref(false);
+const checked = ref(false)
 
 const themeChange = () => {
-  if (localStorage.getItem("color-theme")) {
-    if (localStorage.getItem("color-theme") === "light") {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("color-theme", "dark");
+  if (localStorage.getItem('color-theme')) {
+    if (localStorage.getItem('color-theme') === 'light') {
+      document.documentElement.classList.add('dark')
+      localStorage.setItem('color-theme', 'dark')
     } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("color-theme", "light");
+      document.documentElement.classList.remove('dark')
+      localStorage.setItem('color-theme', 'light')
     }
   } else {
-    if (document.documentElement.classList.contains("dark")) {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("color-theme", "light");
+    if (document.documentElement.classList.contains('dark')) {
+      document.documentElement.classList.remove('dark')
+      localStorage.setItem('color-theme', 'light')
     } else {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("color-theme", "dark");
+      document.documentElement.classList.add('dark')
+      localStorage.setItem('color-theme', 'dark')
     }
   }
-};
-
+}
 </script>

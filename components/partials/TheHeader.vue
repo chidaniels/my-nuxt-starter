@@ -74,7 +74,7 @@
                 :href="href"
                 v-bind="props.action"
                 @click="
-                  navigate
+                  navigate;
                   onBtnDirection = false
                 "
               >

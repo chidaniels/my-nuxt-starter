@@ -28,7 +28,7 @@
                 "
                 class="z-30 relative flex items-center gap-2 px-3 py-3 rounded-lg cursor-pointer transition-all"
                 @click="
-                  selectedNav = item.label
+                  selectedNav = item.label;
                   item?.subMenu ? '' : emit('close-sidebar')
                 "
               >

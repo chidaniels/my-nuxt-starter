@@ -2,30 +2,28 @@
   <div class="">
     <!-- Header -->
     <div
-      class="h-[70px] flex justify-between items-center sm:px-8 px-4 bg-neutral-10 border-b border-neutral-100 dark:bg-neutral-10 relative lg:static"
+      class="h-[70px] flex justify-between items-center px-8 bg-neutral-10 border-b border-neutral-100 dark:bg-neutral-10 relative lg:static"
     >
       <!-- Sidebar Toggle Button (Mobile) -->
-      <div class="flex items-center lg:hidden">
-        <a
-          class="cursor-pointer text-surface-700 dark:text-surface-100 mr-4 mt-1"
-          @click="toggleSidebar"
-        >
-          <i class="pi pi-bars text-2xl" />
-        </a>
-        <div class="">
-          <BaseCustomIcon name="logo-mobile" class="" />
-        </div>
-      </div>
+      <a
+        class="cursor-pointer block lg:hidden text-surface-700 dark:text-surface-100 mr-4 mt-1"
+        @click="toggleSidebar"
+      >
+        <i class="pi pi-bars text-2xl" />
+      </a>
 
       <!-- Notification and User Greeting (Mobile) -->
       <button
-        class="flex items-center lg:border-t-0 ml-auto mr-2 lg:hidden"
-        @click="toggle"
+        class="flex items-center ml-auto mr-2 lg:hidden"
         aria-haspopup="true"
         aria-controls="overlay_menu"
+        @click="toggle"
       >
-        <p class="mr-2 text-base font-normal text-neutral-200">
-          <span class="text-neutral-500">Mayokun</span>
+        <div class="bg-secondary-75 p-[10px] rounded-full text-neutral-500 dark:text-neutral-10 mr-2">
+          <BaseCustomIcon name="users" />
+        </div>
+        <p class="mr-2 text-base font-normal text-neutral-500">
+          <span class="text-neutral-500 body-regular">Micheal Davidson</span>
         </p>
         <i
           class="pi pi-chevron-down text-sm leading-none"
@@ -38,33 +36,45 @@
         class="list-none p-0 m-0 hidden lg:flex lg:items-center select-none lg:flex-row w-auto lg:w-full border lg:border-0 border-surface bg-surface-0 dark:bg-surface-950 right-0 top-full z-10 shadow lg:shadow-none absolute lg:static"
       >
         <!-- Breadcrumbs -->
-        <h4 class="font-semibold text-2xl ml-5 capitalize">
+        <h4 class="text-base font-semibold ml-3 capitalize">
           <NuxtLink
-            :to="prevNavLink ? `/${prevNavLink}` : `/${prevNavProp}`"
             v-if="prevNavProp"
+            :to="prevNavLink ? `/${prevNavLink}` : `/${prevNavProp}`"
             class="text-neutral-200"
           >
-            {{ prevNavProp }} /
+            {{ prevNavProp }} 
+            <i class="pi pi-chevron-right text-xs text-neutral-200 leading-none px-2" />
           </NuxtLink>
+          <NuxtLink
+            v-if="currentPrevProp"
+            :to="currentPrevLink ? `/${currentPrevLink}` : `/${currentPrevProp}`"
+            class="text-neutral-200"
+          >
+            {{ currentPrevProp }} 
+            <i class="pi pi-chevron-right text-xs text-neutral-200 leading-none px-2" />
+          </NuxtLink>
+
           {{ customProp }}
         </h4>
-
         <!-- User Dropdown -->
+
         <button
-          class="flex items-center border-t border-surface lg:border-t-0 ml-auto mr-2"
-          @click="toggle"
+          class="flex items-center ml-auto mr-2"
           aria-haspopup="true"
           aria-controls="overlay_menu"
+          @click="toggle"
         >
-          <p class="mr-2 text-base font-normal text-neutral-200">
-            <span class="text-neutral-500">Mayokun,</span> Admin 💼
+          <div class="bg-secondary-75 p-[10px] rounded-full text-neutral-500 dark:text-neutral-10 mr-2">
+            <BaseCustomIcon name="users" />
+          </div>
+          <p class="mr-2 text-base font-normal text-neutral-500">
+            <span class="text-neutral-500 body-regular">Micheal Davidson</span>
           </p>
           <i
             class="pi pi-chevron-down text-sm leading-none"
             :class="onBtnDirection ? 'rotate-[180deg]' : ''"
           />
         </button>
-
         <!-- Dropdown Menu -->
         <Menu ref="op" id="overlay_menu" :popup="true" :model="items">
           <template #item="{ item, props }">
@@ -73,18 +83,20 @@
                 v-ripple
                 :href="href"
                 v-bind="props.action"
-                @click="
-                  navigate;
-                  onBtnDirection = false
-                "
+                @click="(navigate, (onBtnDirection = false))"
+                class=" flex items-center justify-between"
               >
-                <CustomIcon :name="item.icon" />
-                <span class="ml-2">{{ item.label }}</span>
+                <span class="ml-2 body-xsmall">{{ item.label }}</span>
+                <div class=" text-neutral-200 w-4">
+                  <BaseCustomIcon :name="item.icon" />
+                </div>
               </a>
             </router-link>
-            <a v-else v-ripple :href="item.url" :target="item.target" v-bind="props.action">
-              <CustomIcon :name="item.icon" />
-              <span class="ml-2">{{ item.label }}</span>
+            <a v-else v-ripple :href="item.url" :target="item.target" v-bind="props.action" class="flex items-center justify-between">
+              <span class="ml-2 body-xsmall">{{ item.label }}</span>
+              <div class=" text-danger-300 w-4">
+                <BaseCustomIcon :name="item.icon" />
+              </div>
             </a>
           </template>
         </Menu>
@@ -92,7 +104,7 @@
     </div>
 
     <!-- Logout Confirmation Modal -->
-    <ModalConfirmation
+    <!-- <ModalConfirmation
       title="Log Out"
       message="Are you sure you want to logout?"
       primaryButtonText="Log Out"
@@ -102,7 +114,7 @@
       @primary-action="handlePrimaryAction"
       :isVisible="logoutModal"
       @close="logoutModal = false"
-    />
+    /> -->
   </div>
 </template>
 
@@ -120,19 +132,27 @@ const props = defineProps({
   },
   prevNavLink: {
     type: String
+  },
+  currentPrevProp: {
+    type: String
+  },
+  currentPrevLink: {
+    type: String
   }
 })
+
+console.log(props)
 
 // Dropdown Menu Items
 const items = ref([
   {
     label: 'Profile',
-    icon: '',
+    icon: 'users',
     route: '/profile'
   },
   {
     label: 'Sign Out',
-    icon: '',
+    icon: 'logout',
     command: () => {
       logoutModal.value = true
     }
@@ -164,3 +184,9 @@ const handlePrimaryAction = () => {
   navigateTo('/login')
 }
 </script>
+
+<style>
+.p-menu {
+  @apply !min-w-[143px] !left-[1335.68px]
+}
+</style>

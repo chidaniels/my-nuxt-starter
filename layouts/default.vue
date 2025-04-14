@@ -25,9 +25,11 @@
     <div class="min-h-screen flex flex-col flex-auto relative lg:ml-[18rem]">
       <!-- Header -->
       <PartialsTheHeader
-        :customProp="customProp"
+      :customProp="customProp"
         :prevNavProp="prevNavProp"
         :prevNavLink="prevNavLink"
+        :currentPrevProp="currentPrevProp"
+        :currentPrevLink="currentPrevLink"
         @toggle-sidebar="toggleSidebar"
       />
 
@@ -53,6 +55,7 @@
 import { ref, watch } from "vue";
 import { useRoute } from "vue-router";
 
+
 const route = useRoute();
 const isSidebarOpen = ref(false);
 
@@ -60,6 +63,8 @@ const isSidebarOpen = ref(false);
 const customProp = ref(route.meta.customProp);
 const prevNavProp = ref(route.meta.prevNavProp);
 const prevNavLink = ref(route.meta.prevNavLink);
+const currentPrevProp = ref(route.meta.currentPrevProp);
+const currentPrevLink = ref(route.meta.currentPrevLink);
 
 // Watch for changes in route meta properties
 watch(
@@ -80,16 +85,21 @@ watch(
     prevNavLink.value = newValue;
   }
 );
+watch(
+  () => route.meta.currentPrevProp,
+  (newValue) => {
+    currentPrevProp.value = newValue;
+  }
+);
+watch(
+  () => route.meta.currentPrevLink,
+  (newValue) => {
+    currentPrevLink.value = newValue;
+  }
+);
 
 // Toggle Sidebar
 const toggleSidebar = () => {
   isSidebarOpen.value = !isSidebarOpen.value;
 };
-
-// Add/remove overflow class on body based on sidebar state
-watch(isSidebarOpen, (newVal) => {
-  if (process.client) {
-    document.body.style.overflow = newVal ? "hidden" : "auto";
-  }
-});
 </script>

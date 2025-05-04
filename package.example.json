@@ -1,7 +1,8 @@
 {
   "scripts": {
-    "build": "infisical run --env=dev --path=/Base -- nuxt dev",
-    "dev": "infisical run --env=dev --path=/Base -- nuxt dev",
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "dev_2": "infisical run --env=dev --path=/Base -- nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",

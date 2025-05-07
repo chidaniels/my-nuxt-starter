@@ -21,6 +21,15 @@ module.exports = {
           400: "rgb(var(--primary-400) / <alpha-value>)",
           500: "rgb(var(--primary-500) / <alpha-value>)",
         },
+        secondary: {
+          50: "rgb(var(--secondary-50) / <alpha-value>)",
+          75: "rgb(var(--secondary-75) / <alpha-value>)",
+          100: "rgb(var(--secondary-100) / <alpha-value>)",
+          200: "rgb(var(--secondary-200) / <alpha-value>)",
+          300: "rgb(var(--secondary-300) / <alpha-value>)",
+          400: "rgb(var(--secondary-400) / <alpha-value>)",
+          500: "rgb(var(--secondary-500) / <alpha-value>)",
+        },
         neutral: {
           10: "rgb(var(--neutral-10) / <alpha-value>)",
           20: "rgb(var(--neutral-20) / <alpha-value>)",

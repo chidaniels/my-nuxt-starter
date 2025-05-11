@@ -187,6 +187,6 @@ const handlePrimaryAction = () => {
 
 <style>
 .p-menu {
-  @apply !min-w-[143px] !left-[1335.68px]
+  @apply !min-w-[143px]
 }
 </style>

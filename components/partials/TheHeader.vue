@@ -104,17 +104,18 @@
     </div>
 
     <!-- Logout Confirmation Modal -->
-    <!-- <ModalConfirmation
+    <ModalConfirmation
+      :isOpen="logoutModal"
       title="Log Out"
-      message="Are you sure you want to logout?"
-      primaryButtonText="Log Out"
-      :showLockIcon="true"
-      :showBackButton="true"
-      :closable="false"
-      @primary-action="handlePrimaryAction"
-      :isVisible="logoutModal"
+      confirmationMessage="Are you sure you want to logout?"
+       :informationText="customInfo"
+      actionButtonText="Log Out"
+      :actionButtonClass="modalActionClass"
+      :requireReason="false"
+      btnIcon=""
       @close="logoutModal = false"
-    /> -->
+      @confirm="handlePrimaryAction"
+    />
   </div>
 </template>
 

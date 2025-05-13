@@ -161,15 +161,16 @@
     <!-- Main Content -->
     <div class="flex-1" />
     <ModalConfirmation
+      :isOpen="showModal"
       title="Log Out"
-      message="Are you sure you want to logout?"
-      primaryButtonText="Log Out"
-      :showLockIcon="true"
-      :showBackButton="true"
-      :closable="false"
-      @primary-action="handlePrimaryAction"
-      :isVisible="showModal"
+      confirmationMessage="Are you sure you want to logout?"
+      :informationText="customInfo"
+      actionButtonText="Log Out"
+      :actionButtonClass="modalActionClass"
+      :requireReason="false"
+      btnIcon=""
       @close="showModal = false"
+      @confirm="handlePrimaryAction"
     />
   </div>
 </template>

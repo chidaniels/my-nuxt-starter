@@ -177,9 +177,14 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { useRoute } from '#vue-router'
+import { useRoute, useRouter } from '#vue-router'
+import { useUserDetailsStore } from "@/store/userDetailsStore";
+import { storeToRefs } from "pinia";
 
+const userDetailsStore = useUserDetailsStore();
+const { user, token } = storeToRefs(userDetailsStore);
 const route = useRoute()
+const router = useRouter()
 const selectedNav = ref('')
 const selectedSubNav = ref(null)
 const bottomNavs = ref([])
@@ -304,8 +309,15 @@ const getSelectedIndex = () => {
 const showModal = ref(false)
 
 const handlePrimaryAction = () => {
-  navigateTo('/login')
-}
+  token.value = "";
+  user.value = {};
+  const theme = localStorage.getItem("color-theme"); // Save theme
+  localStorage.clear(); // Clear everything
+  if (theme) {
+    localStorage.setItem("color-theme", theme); // Restore theme
+  }
+  router.push("/login");
+};
 
 const handleBack = () => {
   console.log('Back button clicked')
@@ -314,26 +326,33 @@ const handleBack = () => {
 const checked = ref(false)
 
 
-const currentTheme = ref('')
+const currentTheme = ref("");
 
 const setTheme = (theme) => {
-  currentTheme.value = theme
-  if (theme === 'dark') {
-    document.documentElement.classList.add('dark')
-    localStorage.setItem('color-theme', 'dark')
+  currentTheme.value = theme;
+  if (theme === "dark") {
+    document.documentElement.classList.add("dark");
+    localStorage.setItem("color-theme", "dark");
   } else {
-    document.documentElement.classList.remove('dark')
-    localStorage.setItem('color-theme', 'light')
+    document.documentElement.classList.remove("dark");
+    localStorage.setItem("color-theme", "light");
   }
-}
+};
 
 onMounted(() => {
-  const savedTheme = localStorage.getItem('color-theme')
+  const savedTheme = localStorage.getItem("color-theme");
   if (savedTheme) {
-    currentTheme.value = savedTheme
-    if (savedTheme === 'dark') {
-      document.documentElement.classList.add('dark')
-    } 
+    currentTheme.value = savedTheme;
+    if (savedTheme === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  } else {
+    // Use system preference
+    const prefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    ).matches;
+    const systemTheme = prefersDark ? "dark" : "light";
+    setTheme(systemTheme);
   }
-})
+});
 </script>

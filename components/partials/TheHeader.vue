@@ -121,7 +121,11 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useUserDetailsStore } from "@/store/userDetailsStore";
+import { useRoute, useRouter } from '#vue-router'
 
+const userDetailsStore = useUserDetailsStore();
+const { user, token } = storeToRefs(userDetailsStore);
 // Props
 const props = defineProps({
   customProp: {
@@ -160,6 +164,7 @@ const items = ref([
   }
 ])
 
+const router = useRouter()
 // Refs
 const op = ref()
 const logoutModal = ref(false)
@@ -182,8 +187,15 @@ const toggleSidebar = () => {
 
 // Handle Logout Action
 const handlePrimaryAction = () => {
-  navigateTo('/login')
-}
+  token.value = "";
+  user.value = {};
+  const theme = localStorage.getItem("color-theme"); // Save theme
+  localStorage.clear(); // Clear everything
+  if (theme) {
+    localStorage.setItem("color-theme", theme); // Restore theme
+  }
+  router.push("/login");
+};
 </script>
 
 <style>

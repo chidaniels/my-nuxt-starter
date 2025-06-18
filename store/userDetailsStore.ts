@@ -3,7 +3,13 @@ import {useLocalStorage} from "@vueuse/core"
 import {ref} from "vue";
 
 export const useUserDetailsStore = defineStore('userDetails', () => {
+
     const user = useLocalStorage('user', {});
 
-    return {user};
+    const token = useLocalStorage('token', "");
+
+    return {
+        user,
+        token
+    };
 })

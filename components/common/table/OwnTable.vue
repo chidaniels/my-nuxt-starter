@@ -150,6 +150,7 @@
               :totalRecords="metadata.total"
               :rowsPerPageOptions="limits"
               @page="onPage($event)"
+              @update:rows="onPageLimit($event)"
             />
           </div>
         </div>
@@ -275,6 +276,12 @@ const sort = (e) => {
 const onPage = ($event) => {
   page.value = $event.page + 1;
   emit("onPagination", "page", page.value);
+};
+const onPageLimit = ($event) => {
+  limit.value = $event
+  if (props.metadata.limit !== limit.value) {
+    emit("onLimit", "limit", limit.value);
+  };
 };
 const onInput = () => {
   emit("onSearch", "search", search.value);

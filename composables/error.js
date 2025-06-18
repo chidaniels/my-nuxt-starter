@@ -16,14 +16,32 @@ export function useErrorHandler() {
   }
 
   function handleError(err) {
-    const errorResponse = err.response || err
-    statusCode.value = errorResponse.status || 500
-    error.value = statusMessages[statusCode.value] || errorResponse.message || statusMessages.default
+    const errorResponse = err
+    statusCode.value = errorResponse.status_code || err.response?.status || 500
+    error.value = errorResponse.message ? statusMessages[statusCode.value] : statusMessages.default
+    
 
-    if (statusCode.value === 401) {
-      localStorage.clear()
-      window.location.href = '/login?message=session-expired'
+    // Optional: Redirect on specific errors
+     if (statusCode.value == 401) {
+      if (process.client) {
+            const theme = localStorage.getItem('color-theme'); // Save theme
+    localStorage.clear(); // Clear everything
+    if (theme) {
+      localStorage.setItem('color-theme', theme); // Restore theme
     }
+        navigateTo("/login?toast=Session Expired");
+      }
+     }
+     if (statusCode.value == 440) {
+      if (process.client) {
+            const theme = localStorage.getItem('color-theme'); // Save theme
+    localStorage.clear(); // Clear everything
+    if (theme) {
+      localStorage.setItem('color-theme', theme); // Restore theme
+    }
+        navigateTo("/login?toast=Session Expired");
+      }
+     }
 
         // Handle 409 with original message
     if (statusCode.value === 409 && errorResponse.message) {
